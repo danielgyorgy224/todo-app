@@ -24,3 +24,26 @@ Seederelés/seederek:
 Seeder létrehozása:
 `php artisan make:seeder UserSeeder`
 `php artisan make:seeder TodoSeeder`
+
+UserSeeder elkészítése:
+`User::create([])`
+- az asszociatív tömbben a feltöltendő mezőket mint kulcsokat, és azok értékeit adjuk meg
+
+TodoSeeder elkészítése:
+
+DatabaseSeeder beállítása:
+```
+$this->call([
+    UserSeeder::class, 
+    TodoSeeder::class
+]);
+```
+
+Seederek meghívása:
+`php artisan db:seed`
+
+Seeder ellenőrzése:
+- adminerben
+
+Migráció és seedelés újrafuttatása:
+`php artisan migrate:fresh --seed`
